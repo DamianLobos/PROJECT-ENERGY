@@ -131,6 +131,8 @@ GameObject:
   - component: {fileID: 79151022}
   - component: {fileID: 79151021}
   - component: {fileID: 79151024}
+  - component: {fileID: 79151026}
+  - component: {fileID: 79151025}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -236,6 +238,35 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &79151025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79151019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bce1d5ddd1e1aac409a5e85270e207e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
+  playerCamera: {fileID: 330585546}
+  sensitivity: 0.1
+--- !u!114 &79151026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79151019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed68d86e83ce3c47bca5bfd350803f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  moveSpeed: 5
+  jumpHeight: 1.5
+  gravity: -20
 --- !u!1 &238783780
 GameObject:
   m_ObjectHideFlags: 0
@@ -1414,7 +1445,7 @@ Transform:
   m_GameObject: {fileID: 1306641419}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.522009, y: 0.5, z: 0.07787514}
+  m_LocalPosition: {x: -9.522009, y: 0.5, z: 0.23362543}
   m_LocalScale: {x: 19.044018, y: 1, z: 0.15575}
   m_ConstrainProportionsScale: 0
   m_Children: []
