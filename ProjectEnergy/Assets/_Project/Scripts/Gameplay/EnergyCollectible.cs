@@ -3,6 +3,13 @@ using UnityEngine;
 
 public class EnergyCollectible : MonoBehaviour
 {
+    private EnergyManager energyManager;
+
+    private void Start()
+    {
+        energyManager = FindFirstObjectByType<EnergyManager>();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -13,7 +20,14 @@ public class EnergyCollectible : MonoBehaviour
 
     private void Collect()
     {
-        Debug.Log("¡Unidad de energía recolectada!");
+        if (energyManager != null)
+        {
+            energyManager.CollectEnergy();
+        }
+        else
+        {
+            Debug.LogError("No se encontró EnergyManager.");
+        }
 
         Destroy(gameObject);
     }
