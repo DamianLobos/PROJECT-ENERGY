@@ -22,11 +22,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance == null)
+            return;
+
+        if (GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
+
         HandleMovement();
     }
 
     private void HandleMovement()
     {
+
         Vector2 input = Vector2.zero;
 
         if (Keyboard.current != null)
