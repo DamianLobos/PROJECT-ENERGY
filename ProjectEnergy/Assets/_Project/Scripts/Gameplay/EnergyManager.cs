@@ -17,14 +17,30 @@ public class EnergyManager : MonoBehaviour
         UpdateUI();
     }
 
+
     public void CollectEnergy()
     {
+        if (GameManager.Instance == null)
+            return;
+
+        if (GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
+
+        if (collectedEnergy >= totalEnergy)
+            return;
+
         collectedEnergy++;
 
         Debug.Log("Energía recolectada: " + collectedEnergy);
 
         UpdateUI();
+
+        if (collectedEnergy >= totalEnergy)
+        {
+            GameManager.Instance.WinGame();
+        }
     }
+
 
     private void UpdateUI()
     {
