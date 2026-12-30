@@ -20,6 +20,13 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
+
+        if (GameManager.Instance == null)
+            return;
+
+        if (GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
+
         if (Mouse.current == null) return;
 
         Vector2 mouseInput = Mouse.current.delta.ReadValue();
